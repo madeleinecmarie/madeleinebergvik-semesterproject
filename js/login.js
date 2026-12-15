@@ -1,4 +1,3 @@
-import { apiUrl, headers } from './config/apiUrl.js';
 import { textboxLength, emailAddress } from './libs/validation.js';
 import alert from './components/alert.js';
 
@@ -10,18 +9,11 @@ form.onsubmit = async function (event) {
   event.preventDefault();
 
   if (textboxLength(password.value, 1) && emailAddress(email.value)) {
-    try {
-      const response = await axios.post(`${apiUrl}/auth/local`, {
-        identifier: email.value,
-        password: password.value,
-      });
-
-      localStorage.setItem('jwt', response.data.jwt);
-      localStorage.setItem('user', JSON.stringify(response.data.user));
-      window.location.href = './dashboard.html';
-    } catch (error) {
-      alert('alert-danger', error);
-    }
+    // Demo-innlogging: backenden kjører ikke lenger, så alle gyldige
+    // e-postadresser og passord slipper inn i adminsidene.
+    localStorage.setItem('jwt', 'demo');
+    localStorage.setItem('user', JSON.stringify({ email: email.value, demo: true }));
+    window.location.href = './dashboard.html';
   } else {
     alert(
       'alert-danger',

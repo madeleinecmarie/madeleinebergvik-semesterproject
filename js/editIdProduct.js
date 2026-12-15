@@ -1,5 +1,5 @@
 import alert from './components/alert.js';
-import { apiUrl, headers } from './config/apiUrl.js';
+import { getProduct, updateProduct } from './data/store.js';
 
 const queryString = document.location.search;
 const params = new URLSearchParams(queryString);
@@ -13,8 +13,11 @@ const form = document.querySelector('.editForm');
 let featuredCheckbox = document.querySelector('#checkbox');
 
 async function getSpecificProduct() {
-  const response = await axios.get(`${apiUrl}/skincares/${id}`);
-  let product = response.data;
+  let product = getProduct(id);
+  if (!product) {
+    alert('alert-danger', 'Product not found');
+    return;
+  }
 
   name.value = product.name;
   description.value = product.description;
@@ -34,12 +37,8 @@ form.onsubmit = async function (event) {
     description: description.value,
   };
 
-  const response = await axios.put(
-    `${apiUrl}/skincares/${id}`,
-    updatedProduct,
-    headers,
-  );
+  updatedProduct.featured = featuredCheckbox.checked;
+  updateProduct(id, updatedProduct);
 
   alert('alert-success', 'Product has been updated successfully');
-  console.log(response);
 };

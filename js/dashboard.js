@@ -1,11 +1,8 @@
-import { apiUrl, headers } from './config/apiUrl.js';
+import { getProducts, deleteProduct } from './data/store.js';
 import alert from './components/alert.js';
 
 async function getProductsAndDeleteProducts() {
-  let response = await axios.get(`${apiUrl}/skincares`);
-  console.log(response);
-
-  let products = response.data;
+  let products = getProducts();
   let table = document.querySelector('.tableBody');
   table.innerHTML = '';
 
@@ -31,12 +28,7 @@ async function getProductsAndDeleteProducts() {
   deleteBtn.forEach(function (deleteBtn) {
     deleteBtn.onclick = async function () {
       console.log('Clicked, id: ', deleteBtn.dataset.id);
-      let response = await axios.delete(
-        `${apiUrl}/skincares/${deleteBtn.dataset.id}`,
-        headers,
-      );
-
-      console.log(response);
+      deleteProduct(deleteBtn.dataset.id);
       getProductsAndDeleteProducts();
     };
   });
